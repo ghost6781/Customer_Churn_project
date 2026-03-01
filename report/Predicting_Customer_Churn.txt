@@ -1,0 +1,234 @@
+Section 1 – Decision Trees in Business (Theoretical Analysis)
+
+
+1. Why are Decision Trees well suited for predicting customer churn?
+
+Decision Trees are well suited for predicting customer churn because they closely mirror how customers make real-life decisions. Customer churn is rarely caused by a single factor; instead, it results from a combination of conditions such as short subscription duration, low engagement, frequent complaints, or payment issues. Decision Trees model this behavior effectively by breaking the decision process into a sequence of simple, logical rules.
+
+Additionally, Decision Trees can handle both numerical variables (e.g., watch time, number of logins, subscription length) and categorical variables (e.g., membership type, payment method) without requiring complex data transformations. This makes them particularly appropriate for churn datasets that contain mixed data types.
+
+Another important reason Decision Trees are suitable is their ability to capture non-linear relationships. For example, the impact of complaints on churn may depend on how long a customer has been subscribed or the type of membership they hold. Decision Trees naturally detect and model these interactions, making them effective for churn prediction tasks.
+
+2. What are the advantages of Decision Trees from a business decision-making perspective?
+
+From a business perspective, Decision Trees offer several important advantages. One of the most significant benefits is interpretability. Unlike black-box models, Decision Trees clearly show why a customer is predicted to churn by presenting understandable rules such as “customers with high complaint counts and long resolution times are more likely to churn.” This transparency makes it easier for managers and non-technical stakeholders to trust and act on the model’s predictions.
+
+Decision Trees also generate actionable insights. Each split in the tree highlights a factor that contributes to churn, allowing businesses to identify specific intervention points. For instance, if long resolution times appear frequently in the tree, StreamFlex can focus on improving customer support efficiency.
+
+Furthermore, Decision Trees support faster decision-making because they are easy to visualize and explain. Business teams can quickly translate model outputs into policies, promotions, or operational changes without requiring deep technical expertise.
+
+
+3. How can churn predictions be used by StreamFlex?
+a) Improving customer retention
+
+StreamFlex can use churn predictions to proactively identify customers who are at high risk of cancelling their subscriptions. Instead of reacting after churn occurs, the company can intervene early by offering personalized incentives such as discounts, free trials of premium features, or tailored content recommendations. This proactive approach helps increase customer lifetime value and reduces revenue loss by retaining customers before they leave.
+
+b) Designing targeted marketing strategies
+
+Churn predictions allow StreamFlex to design targeted and cost-effective marketing campaigns. Rather than applying the same promotions to all users, the company can focus its marketing efforts on customers with a higher likelihood of churn. For example, customers with low watch time and short subscription length can receive engagement-driven campaigns, while users on basic plans may be encouraged to upgrade through personalized offers. This targeted strategy improves marketing efficiency and return on investment.
+
+c) Enhancing customer support operations
+
+Customer support teams can also benefit from churn prediction models by prioritizing high-risk customers. If the model identifies that frequent complaints and long resolution times are major drivers of churn, StreamFlex can allocate more resources to these customers, reduce resolution delays, and assign experienced support agents. This improves customer satisfaction and directly addresses the root causes of churn identified by the model.
+
+
+Section 2:
+TASK1: Data Preparation and Exploration (EDA)
+-  Required Python libraries for data manipulation, visualization, and analysis were successfully imported.
+- The customer churn dataset was successfully loaded and inspected to verify its structure.
+- The dataset contains customer demographic information, usage behavior, subscription details, and customer support attributes. Summary statistics indicate reasonable value ranges with no obvious data inconsistencies.
+- data frame was checked for missing values and none was found. dataset seems to be in good.
+- The distributions show variation in customer engagement and subscription behavior. Several features such as watch time and number of logins exhibit skewed distributions, indicating differing usage patterns among customers.
+- Box plots reveal the presence of outliers in engagement and customer support variables, particularly in watch time, number of complaints, and resolution time.
+-Correlation matrix showing relationships among numerical customer attributes and churn.
+nb: Correlation analysis captures only linear relationships and does not fully explain churn behavior; therefore, machine learning models such as Decision Trees and Random Forests are used to model more complex interactions.
+
+
+### Briefly describe any important patterns or anomalies you observe.
+The exploratory data analysis revealed several important patterns related to customer churn. Customers with shorter subscription lengths and lower watch time tend to exhibit higher churn rates, suggesting that early disengagement is a strong indicator of cancellation. Similarly, customers with a lower number of logins generally appear less engaged and are more likely to churn.
+
+Customer support variables also show meaningful patterns. A higher number of complaints and longer resolution times are associated with increased churn, indicating that unresolved or repeated service issues significantly impact customer retention. These findings highlight the importance of efficient customer support operations in reducing churn.
+
+In addition, the data exhibits some skewed distributions and outliers, particularly in variables such as watch time, number of complaints, and resolution time. A small number of customers show unusually high values in these attributes, which may represent highly active users or customers experiencing persistent issues. While these outliers are not removed, they are considered important as they reflect real customer behavior.
+
+Overall, the observed patterns suggest that customer engagement, subscription longevity, and service quality are key drivers of churn, justifying the use of machine learning models to capture their combined effects.
+
+TASK2: Decision Tree Classifier
+⚠️ Important:
+Before we can split, the data must be numeric.
+encoding will happen here.
+
+Dataset contains categorical columns such as:
+Membership_Type
+Payment_Method
+Preferred_Content_Type
+Decision Trees in scikit-learn cannot work with strings, so we convert them to numeric using one-hot encoding.
+
+- The dataset was divided into input features (X) and the target variable (y), where churn represents whether a customer canceled their subscription.
+
+- Decision Tree classifier was trained using the training dataset. The model learns a set of decision rules by recursively splitting the data based on feature values in order to classify customers as churned or non-churned.
+
+
+NB: Why tune hyperparameters?
+    Answer: To control model complexity and improve generalization.
+
+- GridSearchCV with 5-fold cross-validation was used to tune the Decision Tree hyperparameters, including max_depth, min_samples_split, and min_samples_leaf. This helps control model complexity and reduce overfitting, improving generalization performance. The best hyperparameter combination was selected based on the F1-score.
+
+# Visualization of trained decision tree 
+- The Decision Tree visualization highlights the decision rules used to predict customer churn. The number of complaints appears as the most influential feature at the root of the tree, indicating its strong impact on churn behavior. Subsequent splits involve membership type, resolution time, subscription length, and watch time, demonstrating that customer engagement and service quality play a key role in retention. The tree structure provides clear and interpretable insights into how different customer characteristics contribute to churn predictions.
+
+# Task 3
+
+Comparison Between Decision Tree and Random Forest
+1. Predictive Performance
+
+Based on the evaluation results, the Random Forest model outperforms the Decision Tree in terms of overall predictive accuracy and reliability.
+
+Decision Tree
+
+Correctly identified 152 churned customers
+
+Missed 14 churners (false negatives)
+
+Accuracy lower than Random Forest
+
+More sensitive to data variations
+
+Random Forest
+
+Correctly identified 161 churned customers
+
+Missed only 5 churners
+
+Achieved 88% accuracy
+
+Strong recall (97%) for churn class
+
+Key Insight:
+The Random Forest model is significantly better at detecting customers who are likely to churn, which is critical in churn prediction problems where false negatives are costly.
+
+2. Confusion Matrix Analysis
+
+The confusion matrices reveal clear differences in behavior:
+
+The Decision Tree produces more false negatives, meaning it fails to identify a larger number of customers who actually churn.
+
+The Random Forest dramatically reduces false negatives while slightly increasing false positives.
+
+Business Interpretation:
+Random Forest prioritizes catching churners, even if it slightly over-predicts churn. This trade-off is acceptable and often preferred in customer retention strategies.
+
+3. Model Stability and Generalization
+
+The Decision Tree relies on a single set of decision rules, making it prone to overfitting.
+
+The Random Forest combines predictions from 100 decision trees, each trained on random subsets of data and features.
+
+Result:
+Random Forest generalizes better to unseen data and produces more stable predictions.
+
+4. Interpretability vs Accuracy
+### Aspect			Decision Tree		Random Forest
+Interpretability	Very High			Moderate
+Accuracy			Moderate			High
+False Negatives		Higher			    Much Lower
+Overfitting Risk	Higher			    Lower
+Business Use		Explainability		Production Deployment
+
+The Decision Tree is valuable for explaining why churn happens.
+
+The Random Forest is better suited for predicting churn accurately.
+
+5. Feature Importance Consistency
+
+Both models consistently identify similar churn drivers:
+
+Number of complaints
+
+Resolution time
+
+Watch time
+
+Subscription length
+
+This consistency strengthens confidence in the analysis and confirms that customer experience and engagement are the primary factors driving churn.
+
+6. Final Conclusion
+
+While the Decision Tree provides strong interpretability and clear decision rules, the Random Forest model demonstrates superior predictive performance, stability, and recall for churn detection. Therefore, the Random Forest is better suited for deployment in real-world churn prediction systems, while the Decision Tree remains valuable for explanatory and analytical purposes.
+
+# Why Random Forest Outperforms Decision Tree
+The Random Forest model outperforms the Decision Tree because it aggregates predictions from multiple decision trees trained on random subsets of data and features. This ensemble approach reduces overfitting and improves generalization. Compared to the Decision Tree, the Random Forest significantly reduces false negatives and achieves higher recall for churn prediction. As a result, it provides more stable and accurate predictions, making it more suitable for real-world deployment.
+
+# Task 4 – Business Insights and Recommendations
+
+1. 1. Identify the key factors driving customer churn.
+    
+    Based on:
+    - Decision Tree root split
+    - Random Forest feature importance
+    - Confusion matrix analysis
+    The most important churn drivers are:
+    1. Number of Complaints
+    Strongest predictor in both models.
+    2. Resolution Time
+    Longer resolution times increase churn risk.
+    3. Low Engagement (Watch Time & Logins)
+    Low platform usage is strongly associated with churn.
+    4. Short Subscription Length
+    New customers churn more frequently.
+
+2. Provide three concrete, actionable business recommendations StreamFlex can
+implement to reduce churn.
+
+        Recommendation 1: Improve Customer Support Efficiency
+        
+        Why?
+        Number of complaints and resolution time are the strongest churn drivers.
+        
+        Actionable Steps:
+        
+        - Reduce average resolution time
+        - Introduce priority handling for repeat complaints
+        - Monitor customers with > 3 complaints
+        - Automate ticket tracking and follow-ups
+        
+        Model Support:
+        Both Decision Tree and Random Forest ranked complaints as the top churn predictor.
+        
+        Recommendation 2: Early Engagement Strategy for New Customers
+        
+        Why?
+        Short subscription length strongly predicts churn.
+        
+        Actionable Steps:
+        
+        - Send onboarding emails during first month
+        - Provide personalized content recommendations
+        - Offer first-month engagement incentives
+        - Monitor watch time during first 30 days
+        
+        Model Support:
+        Subscription length and watch time are major predictors in both models.
+        
+        Recommendation 3: Identify and Target Low-Engagement Users
+        
+        Why?
+        Low watch time and low login frequency increase churn risk.
+        
+        Actionable Steps:
+        
+        - Send targeted push notifications
+        - Offer personalized content suggestions
+        - Provide limited-time promotions to inactive users
+        - Introduce loyalty rewards for frequent usage
+        
+        Model Support:
+        Watch time and number of logins appear among top features in feature importance.
+
+
+3. Explain how your model supports these recommendations.
+        The machine learning models provides data-driven evidence that customer dissatisfaction and low engagement are the primary drivers of churn. By identifying high-risk customers based on complaints, service delays, and reduced platform activity, StreamFlex can proactively intervene before subscription cancellation occurs. The Random Forest model, in particular, demonstrates strong recall for churn prediction, making it suitable for operational deployment in retention campaigns.
+
+
+
